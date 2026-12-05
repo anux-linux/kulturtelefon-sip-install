@@ -17,7 +17,7 @@ description. If the task itself is unclear, ask before analyzing.
 ## Workflow
 
 1. **Collect context**, scoped to the task only; do not read the whole repo or workspace.
-   - `CLAUDE.md`, `README.md` and the relevant files in `docs/`, especially `docs/plans/{state}/`.
+   - `CLAUDE.md`, `README.md` and the relevant files in `docs/`, especially the plan status indexes `docs/plans/{research,backlog,implementing,done}.md` and the plan in `docs/plans/plans/`.
    - The Linear issue (status, description, acceptance criteria, comments, parent, `blockedBy`
      and blocked issues) and its project, if a key was given.
    - Git evidence: `./scripts/linear-git-status.sh <KEY>` and `git log`/`git status` for the

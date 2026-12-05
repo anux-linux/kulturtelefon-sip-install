@@ -58,24 +58,28 @@ repositories: `.claude/agents/`, `.claude/commands/`, `.claude/hooks/`, `.claude
    `.github/risk-tiers.conf`, `.github/CODEOWNERS` and `.github/pull_request_template.md`
    belong to this repository; every `high` path is also in CODEOWNERS, and a high-tier change
    needs a person's approval.
-4. Plans live in `docs/plans/{research,backlog,implementing,done}/`, also in repositories that
-   keep their other documents in `doc/`. A project that spans repositories has one plan, in the
-   repository with most of its issues. Every new or moved plan needs its `nav` entry in
-   `docs-site/zensical.toml` of kulturtelefon-website.
+4. Plans live in `docs/plans/plans/<slug>.md`, also in repositories that keep their other
+   documents in `doc/`, and never move or get renamed. A plan's state is its `State:` line and
+   its row in exactly one of `docs/plans/{research,backlog,implementing,done}.md` (ai-suite
+   `planner.md`, "Plan status"). A project that spans repositories has one plan, in the
+   repository with most of its issues; when its last step is a pull request in another
+   repository, the implementer reports the pending move and a follow-up pull request in the
+   plan's repository makes it. Every new plan needs its `nav` entry in
+   `docs-site/zensical.toml` of kulturtelefon-website; a state change needs none.
 5. Linear is the workspace `kulturtelefon`, team `KUL`. Besides its ai-suite category label,
    every issue has exactly one `repo:` label, and every commit names its issue in a
    `Refs KUL-<n>` line. Without Linear tools, stop and say so; never track work in the
    repository instead.
 6. Plans written before ai-suite keep their ticket IDs. A finished plan, written before ai-suite
-   or after, lives in `docs/plans/done/` as a one-page summary: goal, outcome, the ticket and
-   decision IDs that code or other documents cite, its load-bearing rules and its Linear project;
-   its full text stays in git history. An open plan written before ai-suite has a plan page from
-   `templates/plan.md` in its state folder; its original text is kept unchanged as a reference
-   document (`docs/specs/` in kulturtelefon-website, `doc/specs/` in repositories that keep
-   their other documents in `doc/`) that the plan page links to. Status lives in Linear; a status
-   line in any document is a dated snapshot, and Linear is right. Such a plan without a Linear
-   project gets one before its next ticket is implemented, with one issue per open ticket titled
-   `<ticket ID> <summary>`.
+   or after, is listed in `docs/plans/done.md` and is a one-page summary: goal, outcome, the
+   ticket and decision IDs that code or other documents cite, its load-bearing rules and its
+   Linear project; its full text stays in git history. An open plan written before ai-suite has
+   a plan page from `templates/plan.md` in `docs/plans/plans/`; its original text is kept
+   unchanged as a reference document (`docs/specs/` in kulturtelefon-website, `doc/specs/` in
+   repositories that keep their other documents in `doc/`) that the plan page links to. Status
+   lives in Linear; a status line in any document is a dated snapshot, and Linear is right. Such
+   a plan without a Linear project gets one before its next ticket is implemented, with one
+   issue per open ticket titled `<ticket ID> <summary>`.
 7. Effort is `high` for every agent and subagent; the effort tables of the `coordinator` and
    `advisor` agents name `low` or `medium` for simple work. `xhigh` or `max` is used only for a
    specific task that needs it, and only when Tony has allowed it for the session. Nobody

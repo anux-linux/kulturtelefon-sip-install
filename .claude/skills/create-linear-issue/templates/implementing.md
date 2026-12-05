@@ -22,6 +22,7 @@ Where the tests live and how to run them.
 ## Done when
 - [ ] The increment is implemented as described.
 - [ ] The tests above exist and pass (command: `...`).
-- [ ] The change is committed, with this issue's key in the commit message.
+- [ ] The change is committed, with this issue's key in the commit message and the branch name.
+- [ ] The PR is merged to `main` (this issue then moves to Done automatically).
 
 Review and production are handled by the linked `review` and `deployment` issues.
