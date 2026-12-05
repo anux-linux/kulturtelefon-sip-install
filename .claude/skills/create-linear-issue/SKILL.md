@@ -37,12 +37,21 @@ Use the template for the category; fill every section, remove none.
 | Category | Done when |
 |---|---|
 | `planning` | A plan exists **and** implementation has started (a linked `implementing` issue is In Progress or beyond). |
-| `implementing` | The increment exists, its tests pass, and it is committed. |
+| `implementing` | The increment is merged to `main`, its tests passed in the PR, and the issue is In Progress until then. |
 | `review` | The PR is merged to `main`, deployed to production, and tested on production. |
 | `deployment` | The change is deployed to production and the production checks pass. |
 
 `review` and `deployment` check the code in the PR or in production, so they are not done
 when the code is written.
+
+## Status (set by the implementer and automation, not by hand)
+
+- **Start:** the implementer sets the `implementing` issue to **In Progress** and, if a plan
+  exists, sets the plan to `implementing`.
+- **Done:** when the PR that carries the issue key merges to `main`, Linear's built-in GitHub
+  integration sets the issue to **Done**. The implementer sets the plan to `done` in the PR that
+  delivers its last step, so the plan reads `done` on `main` once that PR merges.
+- Set the issue key in the branch name or the PR title, so Linear links the PR.
 
 ## Links
 

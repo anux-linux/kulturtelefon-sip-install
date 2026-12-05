@@ -3,6 +3,7 @@
 **State:** research | backlog | implementing | done  ·  **Updated:** YYYY-MM-DD (<commit/tag>)
 **Linear:** [Project](<url>) · [Parent issue](<url>)
 
+
 ## What and why
 Two or three plain sentences for a non-technical reader: what this is and why it matters.
 

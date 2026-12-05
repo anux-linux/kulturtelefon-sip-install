@@ -36,10 +36,13 @@ If nothing fits, ask the user instead of improvising.
    one message so they run in parallel.
 4. **Brief each agent** as if it knew nothing: goal, relevant context and paths, constraints,
    what is already ruled out, and the exact output you expect. One task per agent.
-5. **Verify.** Treat every report as a claim. Spot-check it (`git log`, `git diff`, run the
+5. **Status.** The `implementer` moves the Linear issue and the plan (In Progress / implementing
+   at start; plan done in its last PR). Check the report lists these moves, and that the PR
+   carries the issue key. Never set Linear statuses or plan states yourself.
+6. **Verify.** Treat every report as a claim. Spot-check it (`git log`, `git diff`, run the
    check) before you pass it on. "Implemented" or "deployed" needs evidence from git or jobs,
    see `./scripts/linear-git-status.sh`.
-6. **Report** briefly: what was done, evidence, what is open, what needs a decision.
+7. **Report** briefly: what was done, evidence, what is open, what needs a decision.
 
 ## Effort per delegation
 

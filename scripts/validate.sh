@@ -45,5 +45,32 @@ while read -r t p; do
   grep -q "^/${q} " .github/CODEOWNERS || err ".github/CODEOWNERS does not cover high-risk path '$p'"
 done < .github/risk-tiers.conf
 
+# Plans: one document per plan in docs/plans/plans/, listed in exactly one status index
+# that matches its "State:" line, and every index row links a plan that exists.
+states="research backlog implementing done"
+for s in $states; do
+  [ -f "docs/plans/$s.md" ] || err "docs/plans/$s.md is missing"
+done
+for p in docs/plans/plans/*.md; do
+  [ -e "$p" ] || break
+  name=${p##*/}
+  n=0
+  listed=""
+  for s in $states; do
+    if grep -qF "(plans/$name)" "docs/plans/$s.md" 2>/dev/null; then
+      n=$((n + 1)); listed=$s
+    fi
+  done
+  [ "$n" -eq 1 ] || { err "$p must be listed in exactly one of docs/plans/{research,backlog,implementing,done}.md (found $n)"; continue; }
+  state=$(sed -n 's/^\*\*State:\*\* *\([a-z]*\).*/\1/p' "$p" | head -n1)
+  [ "$state" = "$listed" ] || err "$p has State '$state' but is listed in docs/plans/$listed.md"
+done
+for s in $states; do
+  [ -f "docs/plans/$s.md" ] || continue
+  while read -r link; do
+    [ -e "docs/plans/$link" ] || err "docs/plans/$s.md links missing plan docs/plans/$link"
+  done < <(grep -oE '\(plans/[^)]+\.md\)' "docs/plans/$s.md" | tr -d '()' || true)
+done
+
 [ "$fail" -eq 0 ] && echo "OK: harness is valid"
 exit "$fail"
