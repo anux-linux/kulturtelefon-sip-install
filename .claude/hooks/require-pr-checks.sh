@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # PreToolUse (Bash): before `gh pr create`, make sure the PR checks exist:
-#   1. .github/workflows/claude-review.yml runs /code-review --comment and the security review
+#   1. .github/workflows/claude-review.yml runs the code review and the security review with claude -p
 #   2. branch protection on the base branch requires the code-review and security-review
 #      checks and requires all conversations to be resolved
 # Exit 2 blocks the PR and tells Claude what is missing. Read-only: it never changes GitHub.
@@ -31,9 +31,8 @@ else
   for job in "${required_checks[@]}"; do
     grep -qE "^  ${job}:" "$wf" || problems+=("Workflow has no '${job}' job.")
   done
-  grep -q 'anthropics/claude-code-action@' "$wf" || problems+=("Workflow does not use anthropics/claude-code-action.")
-  grep -qE 'code-review.*--comment' "$wf" || problems+=("Workflow does not run /code-review with --comment.")
-  grep -q 'anthropic_federation_rule_id' "$wf" || problems+=("Workflow does not sign in with workload identity federation (anthropic_federation_rule_id).")
+  grep -q 'ANTHROPIC_FEDERATION_RULE_ID' "$wf" || problems+=("Workflow does not sign in with workload identity federation (ANTHROPIC_FEDERATION_RULE_ID).")
+  grep -q 'claude-review:code-review' "$wf" || problems+=("Workflow does not post code-review findings as review comments.")
   grep -q 'structured_output' "$wf" || problems+=("Workflow does not gate the security review on its structured output.")
 fi
 
