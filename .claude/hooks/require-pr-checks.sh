@@ -34,6 +34,11 @@ else
   grep -q 'ANTHROPIC_FEDERATION_RULE_ID' "$wf" || problems+=("Workflow does not sign in with workload identity federation (ANTHROPIC_FEDERATION_RULE_ID).")
   grep -q 'claude-review:code-review' "$wf" || problems+=("Workflow does not post code-review findings as review comments.")
   grep -q 'structured_output' "$wf" || problems+=("Workflow does not gate the security review on its structured output.")
+  # The review reads untrusted pull request text, so the model gets no shell: git log, diff and show
+  # take --output=<file> and write any content to any path, so Bash(git ...) is not read-only.
+  if grep -E -- '--(tools|allowedTools|allowed-tools)([[:space:]=]|$)' "$wf" | grep -q 'Bash'; then
+    problems+=("Workflow gives the review jobs Bash in --tools or --allowedTools. Pre-compute the diff in a step before Claude runs and give Claude Read, Grep and Glob only (README, 'PR checks').")
+  fi
 fi
 
 # 2. Branch protection on the base branch
