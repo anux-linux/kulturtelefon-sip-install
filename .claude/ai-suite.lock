@@ -1,4 +1,4 @@
-ai-suite b4ab4ce96b1e0e9e07189d97c05db955e81a02d5
+ai-suite 6e0b827d20b13f4be42c8b30fdcb40c8207cbc7f
 100644 e6ae9c2e43bd1846834ede8c341124084f4d0660c0013642359b46d562703547  .claude/agents/advisor.md
 100644 5e3a604d4616f70274b1f851b4b516cd15e032162cacd8879e67db956308d253  .claude/agents/blue-team.md
 100644 081bc7d19f224d3db75b08e05517d05569813b15e985c9b01a74131d95247aa5  .claude/agents/code-reviewer.md
@@ -26,7 +26,7 @@ ai-suite b4ab4ce96b1e0e9e07189d97c05db955e81a02d5
 100644 05caa69c79347e87421a5159f7e977d05b09ace1effa9079f044eb4b3b86f41a  .claude/skills/create-linear-issue/templates/deployment.md
 100644 3203d68a7cc1278ac44f579e2b350d16fd7e7a92342771060b854ffd945ef82d  .claude/skills/create-linear-issue/templates/implementing.md
 100644 ee3cce40959acf72c1cd1ed81a857831c6172e38fbf4e62706a3937196e03c57  .claude/skills/create-linear-issue/templates/planning.md
-100644 be110445b9a85d28f4a8b351a699b5abcfe8e237b8b96b4dee2995b0b22197f9  .claude/skills/create-linear-issue/templates/review.md
+100644 49bb8687b3027e72a76699d5ee31fa414aff0be8d284c480cec741817578ca5b  .claude/skills/create-linear-issue/templates/review.md
 100644 496949611747f91e0a750fde845c9a9470bfb9479590a19f0a29fdde48856201  .claude/skills/finops/SKILL.md
 100644 866e7ea3b58a5e1025d72ccd900d654eaaf4af1a37e8e7b2704984d1cf88fddf  .claude/skills/finops/references/gcp.md
 100644 4788c4ff00a8a58c459bb94fe2e3174ef9758e2bb5bb3ca071310011e096141a  .claude/skills/finops/references/github-actions.md

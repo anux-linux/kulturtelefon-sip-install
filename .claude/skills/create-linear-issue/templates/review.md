@@ -14,8 +14,8 @@ Exact steps, and anything a revert does not undo.
 - [ ] Open the PR with Summary, Linked issues, Testing, Risk and How to revert filled in.
 - [ ] Automated checks pass (typecheck, lint, tests, build).
 - [ ] Code review done; all comments resolved.
-- [ ] Deployed to **staging**; staging checks below pass.
 - [ ] PR approved and merged to `main`.
+- [ ] Deployed to **staging**; staging checks below pass.
 - [ ] Production deployed (see the linked `deployment` issue).
 - [ ] Production tested; checks below pass.
 
