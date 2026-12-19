@@ -175,7 +175,10 @@ jobs:
       # model's text derives from the pull request: it is read from the file with jq only, never
       # put into a command, an expression or eval, and every comment is built by jq. A finding
       # does not fail the job; its unresolved review thread blocks the merge. A finding already
-      # posted on an earlier push (fingerprint marker) is not posted again.
+      # posted on an earlier push is not posted again: the fingerprint marker is built from path
+      # and line only (the title is model text and changes between runs), and a marker comment
+      # on the same path within 3 lines counts as the same finding. Resolved state is ignored on
+      # purpose: the author resolved that conversation deliberately.
       - name: Post the findings
         env:
           GH_TOKEN: ${{ github.token }}
@@ -217,9 +220,13 @@ jobs:
             exit 1
           fi
 
-          # Fingerprints of the findings this workflow posted on earlier pushes.
+          # Fingerprints and locations (path TAB line) of the findings this workflow posted on
+          # earlier pushes. A comment of another author never counts, and the pagination loop is
+          # the only request made for this.
           fps="$RUNNER_TEMP/existing-fps.txt"
+          locs="$RUNNER_TEMP/existing-locs.txt"
           : > "$fps"
+          : > "$locs"
           page=1
           while :; do
             resp=$(gh api "repos/$REPO/pulls/$PR_NUMBER/comments?per_page=100&page=$page")
@@ -227,6 +234,11 @@ jobs:
             jq -r '.[] | select(.user.login == "github-actions[bot]") | .body // empty' <<<"$resp" \
               | { grep -oE '<!-- claude-review:code-review fp=[0-9a-f]{16}' || true; } \
               | sed 's/.*fp=//' >> "$fps"
+            jq -r '.[]
+              | select(.user.login == "github-actions[bot]")
+              | select((.body // "") | test("<!-- claude-review:code-review fp=[0-9a-f]{16}"))
+              | select((.path | type) == "string" and ((.line // .original_line) | type) == "number")
+              | [.path, ((.line // .original_line) | tostring)] | @tsv' <<<"$resp" >> "$locs"
             page=$((page + 1))
           done
 
@@ -249,8 +261,17 @@ jobs:
               echo "skipped (invalid finding)"
               skipped=$((skipped + 1)); continue
             fi
-            fp=$(printf '%s\n%s' "$path" "$title" | sha256sum | cut -c1-16)
-            if grep -Fxq -- "$fp" "$fps"; then
+            fp=$(printf '%s\n%s' "$path" "$line" | sha256sum | cut -c1-16)
+            # path and line are the only values compared; both were validated above and reach
+            # awk through the environment, so no escape sequence in a path is interpreted.
+            if grep -Fxq -- "$fp" "$fps" \
+              || CR_PATH="$path" CR_LINE="$line" awk -F '\t' '
+                   $1 == ENVIRON["CR_PATH"] {
+                     d = $2 - ENVIRON["CR_LINE"]
+                     if (d < 0) d = -d
+                     if (d <= 3) found = 1
+                   }
+                   END { exit !found }' "$locs"; then
               echo "skipped (already posted)"
               dup=$((dup + 1)); continue
             fi
@@ -267,7 +288,6 @@ jobs:
             if printf '%s' "$line_payload" | gh api --method POST "repos/$REPO/pulls/$PR_NUMBER/comments" --input - >/dev/null 2>&1 \
               || printf '%s' "$file_payload" | gh api --method POST "repos/$REPO/pulls/$PR_NUMBER/comments" --input - >/dev/null 2>&1; then
               posted=$((posted + 1))
-              echo "$fp" >> "$fps"
             else
               echo "::warning::Could not post a finding on $path."
               failed=$((failed + 1))
