@@ -42,7 +42,7 @@ ai-suite e960a463d470c5daf4bdd4c6b773c760e9086e21
 100644 17571db6d3493ea7a38079e2e7ca2603bf7a7d03158232778e9a48104e82f24f  .claude/skills/remove-dead-code/workflows/scan-dead-code.md
 100644 108c19d2454d91e01534f1a49c71128e7aba67a6933a3f6350538d7ebfb35e14  .claude/skills/remove-dead-code/workflows/validate-removal.md
 100644 026d784b8ea0e4f62da7fdf90b1228510d1e4c23b667178d7bb58753543d6fb8  .claude/skills/sip-pbx/SKILL.md
-100644 d8b2c6d438f023eb46cd91109794d994db5732c9f280526e5a1f6e0f8f4bba45  .github/workflows/ai-suite.yml
+100644 c2ea3d4a72550f40ca48fb37f81575361811f903ad5c9a0115943f36f45bbfaa  .github/workflows/ai-suite.yml
 100644 1ca4cbc274018010bb7393da87613f43633a2e21fc484f7515b4e0a33fcdb55c  .github/workflows/claude-review.yml
 100755 1826c14b9d1d0d5d09618b73c4d56c87614faf32197fdba3e4231af049721871  scripts/ai-suite-sync.sh
 100755 8e31f6675697a0d381b77a79713b527a869f517671803fb25de53f197440e0fe  scripts/linear-git-status.sh

@@ -3,10 +3,12 @@ name: ai-suite
 
 # The copy of the ai-suite harness matches .claude/ai-suite.lock and the harness is valid.
 # Identical in all four Kulturtelefon repositories and listed in the lock: change it in all four.
+#
+# Pull requests only, no run on push to main (KUL-933): a push to main is almost always the merge
+# of a pull request whose files this check already passed. A direct push to main is checked by the
+# next pull request, which sees the same files.
 
 on:
-  push:
-    branches: [main]
   pull_request:
 
 permissions:
