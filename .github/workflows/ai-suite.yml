@@ -17,7 +17,9 @@ permissions:
 jobs:
   harness:
     name: harness
-    runs-on: ubuntu-latest
+    # 1 vCPU at a third of the 2-core price: the check takes seconds and needs only
+    # bash, git, tar, jq and coreutils, which ubuntu-slim has.
+    runs-on: ubuntu-slim
     timeout-minutes: 5
     steps:
       - uses: actions/checkout@v5
